@@ -53,6 +53,21 @@ def get(base, path):
         return exc.code, _read(exc)
 
 
+class _NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args, **kwargs):
+        return None  # don't follow — let the caller observe the 302
+
+
+def get_no_redirect(base, path):
+    """GET without following redirects; return (status, Location header)."""
+    opener = urllib.request.build_opener(_NoRedirect)
+    try:
+        with opener.open(base + path) as resp:
+            return resp.status, resp.headers.get("Location")
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.headers.get("Location")
+
+
 def post_json(base, path, obj):
     """POST JSON to base+path; return (status, parsed_body)."""
     data = json.dumps(obj).encode()

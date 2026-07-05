@@ -30,8 +30,8 @@ Configure via environment variables: `SNIP_DB`, `SNIP_HOST`, `SNIP_PORT`,
 curl -s -X POST http://127.0.0.1:8080/shorten -d '{"url":"https://anthropic.com"}'
 # => {"code":"aB3x-9","short_url":"http://127.0.0.1:8080/aB3x-9","url":"https://anthropic.com"}
 
-# follow the code (302 redirect) — once Session 0.2 lands
-curl -s -i http://127.0.0.1:8080/aB3x-9
+# follow the code (302 redirect back to the original)
+curl -s -i http://127.0.0.1:8080/aB3x-9   # => 302, Location: https://anthropic.com
 
 # liveness
 curl -s http://127.0.0.1:8080/health   # => {"status": "ok"}
@@ -48,5 +48,6 @@ exercise it over HTTP — no mocking.
 
 ## Status
 
-Phase 0, Session 0.1 complete: `/health` and `/shorten`. Redirect (`/{code}`)
-arrives in Session 0.2. See the [checklist](docs/DEV-CHECKLIST.md) for the plan.
+**Phase 0 complete** — the full round-trip works: `/shorten`, `/{code}` redirect,
+and `/health`. Phase 1 (URL validation, dedupe) is planned in the
+[checklist](docs/DEV-CHECKLIST.md).

@@ -39,14 +39,25 @@ class SnipHandler(BaseHTTPRequestHandler):
     def _error(self, status, message):
         self._json(status, {"error": message})
 
+    def _redirect(self, location):
+        self.send_response(302)
+        self.send_header("Location", location)
+        self.send_header("Content-Length", "0")
+        self.end_headers()
+
     # --- routes ---
     def do_GET(self):
         try:
             if self.path == "/health":
                 self._json(200, {"status": "ok"})
                 return
-            # Session 0.2 will treat other paths as codes to redirect.
-            self._error(404, "not found")
+            # Any other path is treated as a short code to redirect (SPEC §5).
+            code = self.path.lstrip("/")
+            url = store.lookup_url(self._db, code) if code else None
+            if url is None:
+                self._error(404, "not found")
+                return
+            self._redirect(url)
         except Exception:  # noqa: BLE001 — never leak a traceback to the client
             self._error(500, "internal error")
 

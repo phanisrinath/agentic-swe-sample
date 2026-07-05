@@ -44,17 +44,17 @@ Status: ✅ built · 🔩 stub/partial · ⬜ not started. Updated via `/finaliz
 - `config.py` ✅ — env-driven `Settings`; `base_url` resolved from bound port (§6.1, Session 0.1)
 - `codec.py` ✅ — `new_code()` random URL-safe code via `secrets` (§6.2, Session 0.1)
 - `store.py` ✅ — `init_db` / `insert_url` / `lookup_url`; connection-per-call (§6.3, §7, Session 0.1)
-- `app.py` 🔩 — `/health` + `/shorten` with insert-and-retry (§6.4, Session 0.1); `/{code}` redirect still TODO (Session 0.2)
+- `app.py` ✅ — `/health` + `/shorten` with insert-and-retry (§6.4, Session 0.1); `/{code}` 302 redirect + 404 (§5, Session 0.2)
 
 ### tests/ — end-to-end over real HTTP
-- `support.py` ✅ — `RunningServer` fixture + `get`/`post_json` helpers (Session 0.1)
+- `support.py` ✅ — `RunningServer` fixture + `get`/`get_no_redirect`/`post_json` helpers (Session 0.1–0.2)
 - `test_health.py` ✅ — `GET /health` (Session 0.1)
 - `test_shorten.py` ✅ — `POST /shorten` persists + returns a code; rejects missing url (Session 0.1)
-- `test_redirect.py` ⬜ — `GET /{code}` redirects; 404 unknown (Session 0.2)
+- `test_redirect.py` ✅ — `GET /{code}` 302 redirects; 404 unknown (Session 0.2)
 
 ## Build status snapshot
 
-Phase 0 in progress. Session 0.1 done: `python -m snip` serves `GET /health`
-and `POST /shorten` (persists a row, returns a code + short URL). 3 tests green.
-The `/{code}` redirect isn't wired yet, so the round-trip is one-way so far.
-**Next: Session 0.2 — Redirect.**
+**Phase 0 complete.** `python -m snip` serves the full round-trip: `POST /shorten`
+stores a URL and returns a code + short URL; `GET /{code}` 302-redirects to the
+original (404 on unknown); `GET /health` for liveness. 5 tests green.
+**Next: Session 1.1 — URL validation (resolves TD-002).**

@@ -35,8 +35,8 @@ python -c "import sqlite3;print(sqlite3.connect('snip.db').execute('select code,
 ```
 
 ### Session 0.2 — Redirect
-- [ ] `snip/app.py` — extend `do_GET`: treat a non-`/health` path as a code → `lookup_url` → `302` with `Location`, or `404` if unknown — per spec §5, §6.4.
-- [ ] Write test: `tests/test_redirect.py` — shorten a URL, then GET the code and assert `302` + correct `Location`; assert `404` for an unknown code.
+- [x] `snip/app.py` — extend `do_GET`: treat a non-`/health` path as a code → `lookup_url` → `302` with `Location`, or `404` if unknown — per spec §5, §6.4.
+- [x] Write test: `tests/test_redirect.py` — shorten a URL, then GET the code and assert `302` + correct `Location`; assert `404` for an unknown code.
 
 **Verify:**
 ```bash
