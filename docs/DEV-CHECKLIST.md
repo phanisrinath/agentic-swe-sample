@@ -15,12 +15,12 @@ suite green, ticks the boxes below, syncs the docs, and commits.
 short code and land on the original.
 
 ### Session 0.1 — Health check + shorten-and-store
-- [ ] Scaffold the `snip/` package: `__init__.py`, `__main__.py` (`python -m snip`) — per spec §8.
-- [ ] `snip/config.py` — env-driven `Settings` (`SNIP_DB`/`SNIP_HOST`/`SNIP_PORT`/`SNIP_BASE_URL`) — per spec §6.1.
-- [ ] `snip/codec.py` — `new_code(n=6)` random URL-safe code — per spec §6.2 (TD-001).
-- [ ] `snip/store.py` — `init_db` / `insert_url` / `lookup_url` over SQLite — per spec §6.3, §7.
-- [ ] `snip/app.py` — handler with `GET /health` (200 ok) and `POST /shorten` (validate → generate → insert → 201) + `make_server` — per spec §6.4.
-- [ ] Write tests: `tests/test_health.py`, `tests/test_shorten.py` — boot the server on port 0 against a temp DB, assert 200 on health and a persisted row + returned code on shorten.
+- [x] Scaffold the `snip/` package: `__init__.py`, `__main__.py` (`python -m snip`) — per spec §8.
+- [x] `snip/config.py` — env-driven `Settings` (`SNIP_DB`/`SNIP_HOST`/`SNIP_PORT`/`SNIP_BASE_URL`) — per spec §6.1.
+- [x] `snip/codec.py` — `new_code(n=6)` random URL-safe code — per spec §6.2 (TD-001).
+- [x] `snip/store.py` — `init_db` / `insert_url` / `lookup_url` over SQLite — per spec §6.3, §7.
+- [x] `snip/app.py` — handler with `GET /health` (200 ok) and `POST /shorten` (validate → generate → insert → 201) + `make_server` — per spec §6.4.
+- [x] Write tests: `tests/test_health.py`, `tests/test_shorten.py` — boot the server on port 0 against a temp DB, assert 200 on health and a persisted row + returned code on shorten.
 
 **Verify:**
 ```bash

@@ -27,8 +27,8 @@ whose status glyphs get flipped as code lands. Kept current by `/finalize`.
   reads `os.environ`.
 - **Behavior over layers:** each session ships an observable HTTP behavior you can
   `curl`, not an isolated internal layer (spec §1).
-- **Run tests:** `python -m unittest discover -s tests -v` from the repo root.
-  Tests boot a real server on port 0 against a temp DB (spec §9).
+- **Run tests:** `python -m unittest discover -v` from the repo root. Tests boot
+  a real server on port 0 against a temp DB (spec §9).
 - **Run the app:** `python -m snip` (reads `SNIP_*` env vars; defaults to
   `127.0.0.1:8080`, DB `snip.db`).
 - **Scope guard:** stay inside V1 (spec §2). Auth, analytics, aliases, and expiry
@@ -39,19 +39,22 @@ whose status glyphs get flipped as code lands. Kept current by `/finalize`.
 Status: ✅ built · 🔩 stub/partial · ⬜ not started. Updated via `/finalize`.
 
 ### snip/ — the service
-- `__init__.py` ⬜ — package marker (Session 0.1)
-- `__main__.py` ⬜ — `python -m snip` entrypoint (Session 0.1)
-- `config.py` ⬜ — env-driven `Settings` (§6.1, Session 0.1)
-- `codec.py` ⬜ — `new_code()` random URL-safe code (§6.2, Session 0.1)
-- `store.py` ⬜ — `init_db` / `insert_url` / `lookup_url` (§6.3, §7, Session 0.1)
-- `app.py` ⬜ — handler + routing + `make_server`; `/health` + `/shorten` (§6.4, Session 0.1); `/{code}` redirect (Session 0.2)
+- `__init__.py` ✅ — package marker + version (Session 0.1)
+- `__main__.py` ✅ — `python -m snip` entrypoint; prints bound URL (Session 0.1)
+- `config.py` ✅ — env-driven `Settings`; `base_url` resolved from bound port (§6.1, Session 0.1)
+- `codec.py` ✅ — `new_code()` random URL-safe code via `secrets` (§6.2, Session 0.1)
+- `store.py` ✅ — `init_db` / `insert_url` / `lookup_url`; connection-per-call (§6.3, §7, Session 0.1)
+- `app.py` 🔩 — `/health` + `/shorten` with insert-and-retry (§6.4, Session 0.1); `/{code}` redirect still TODO (Session 0.2)
 
 ### tests/ — end-to-end over real HTTP
-- `test_health.py` ⬜ — `GET /health` (Session 0.1)
-- `test_shorten.py` ⬜ — `POST /shorten` persists + returns a code (Session 0.1)
+- `support.py` ✅ — `RunningServer` fixture + `get`/`post_json` helpers (Session 0.1)
+- `test_health.py` ✅ — `GET /health` (Session 0.1)
+- `test_shorten.py` ✅ — `POST /shorten` persists + returns a code; rejects missing url (Session 0.1)
 - `test_redirect.py` ⬜ — `GET /{code}` redirects; 404 unknown (Session 0.2)
 
 ## Build status snapshot
 
-Phase 0 not started. Scaffolded from SPEC + checklist; no code yet.
-**Next: Session 0.1 — Health check + shorten-and-store.**
+Phase 0 in progress. Session 0.1 done: `python -m snip` serves `GET /health`
+and `POST /shorten` (persists a row, returns a code + short URL). 3 tests green.
+The `/{code}` redirect isn't wired yet, so the round-trip is one-way so far.
+**Next: Session 0.2 — Redirect.**
